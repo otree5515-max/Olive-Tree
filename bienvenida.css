@@ -1,0 +1,300 @@
+/* Estilo base */
+
+body {
+    padding: 0;
+    margin: 0;
+    background: linear-gradient(135deg, #000, #2c2c2c);
+    width: 100%;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+}
+
+
+/* Animación de entrada */
+
+.wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: fit-content;
+    height: auto;
+    animation: fadeZoomIn 1.2s ease-out both;
+}
+
+@keyframes fadeZoomIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translate(-50%, -50%);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translate(-50%, -50%);
+    }
+}
+
+
+/* Botón con efecto animado */
+
+button {
+    width: 200px;
+    height: 70px;
+    background: linear-gradient(to left top, #ffca28 50%, #fdd835 50%);
+    border: none;
+    color: #000;
+    font-size: 23px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    transition: all .5s;
+    box-shadow: 0px 4px 8px rgba(255, 202, 40, 0.4);
+    border-radius: 12px;
+}
+
+button span {
+    position: absolute;
+    display: block;
+}
+
+button span:nth-child(1) {
+    height: 3px;
+    width: 200px;
+    top: 0;
+    left: -200px;
+    background: linear-gradient(to right, transparent, red);
+    border-radius: 2px;
+    animation: span1 2s linear infinite;
+    animation-delay: 1s;
+}
+
+@keyframes span1 {
+    0% {
+        left: -200px;
+    }
+    100% {
+        left: 200px;
+    }
+}
+
+button span:nth-child(2) {
+    height: 70px;
+    width: 3px;
+    top: -70px;
+    right: 0;
+    background: linear-gradient(to bottom, transparent, #ffca28);
+    border-radius: 2px;
+    animation: span2 2s linear infinite;
+    animation-delay: 2s;
+}
+
+@keyframes span2 {
+    0% {
+        top: -70px;
+    }
+    100% {
+        top: 70px;
+    }
+}
+
+button span:nth-child(3) {
+    height: 3px;
+    width: 200px;
+    right: -200px;
+    bottom: 0;
+    background: linear-gradient(to left, transparent, red);
+    border-radius: 2px;
+    animation: span3 2s linear infinite;
+    animation-delay: 3s;
+}
+
+@keyframes span3 {
+    0% {
+        right: -200px;
+    }
+    100% {
+        right: 200px;
+    }
+}
+
+button span:nth-child(4) {
+    height: 70px;
+    width: 3px;
+    bottom: -70px;
+    left: 0;
+    background: linear-gradient(to top, transparent, #ffca28);
+    border-radius: 2px;
+    animation: span4 2s linear infinite;
+    animation-delay: 4s;
+}
+
+@keyframes span4 {
+    0% {
+        bottom: -70px;
+    }
+    100% {
+        bottom: 70px;
+    }
+}
+
+button:hover {
+    transition: all .5s;
+    transform: rotate(-3deg) scale(1.1);
+    box-shadow: 0px 6px 12px rgba(255, 0, 0, 0.4);
+}
+
+button:hover span {
+    animation-play-state: paused;
+}
+
+
+/* Footer */
+
+footer {
+    background-color: #000;
+    color: #fff;
+    font-size: 14px;
+    bottom: 0;
+    position: fixed;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 999;
+    padding: 10px 0;
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+footer .fa-heart {
+    color: red;
+}
+
+footer .fa-dev,
+footer .fa-codepen {
+    color: #fff;
+}
+
+footer .fa-twitter-square {
+    color: #ffca28;
+}
+
+footer .fa-instagram {
+    color: red;
+}
+
+footer .fa-linkedin {
+    color: #ff3d00;
+}
+
+footer a {
+    color: #ffca28;
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* YouTube Button */
+
+.youtubeBtn {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 45px;
+    cursor: pointer;
+    transition: all .3s;
+    text-align: center;
+}
+
+.youtubeBtn i {
+    font-size: 20px;
+    float: left;
+}
+
+.youtubeBtn a {
+    color: red;
+    text-shadow: 0px 2px 5px rgba(0, 0, 0, .5);
+    animation: youtubeAnim 1s linear infinite;
+    float: right;
+}
+
+.youtubeBtn span {
+    font-weight: bold;
+    color: #fff;
+    display: block;
+    font-size: 12px;
+    float: right;
+    line-height: 20px;
+    padding-left: 5px;
+}
+
+@keyframes youtubeAnim {
+    0%,
+    100% {
+        color: #d32f2f;
+    }
+    50% {
+        color: #ff5252;
+    }
+}
+
+
+/* SVG Animaciones */
+
+#home {
+    clip-path: url(#cache);
+}
+
+#red,
+#blue,
+#light-blue {
+    fill: none;
+    opacity: 0.15;
+    stroke-width: 12;
+    stroke-miterlimit: 10;
+    animation: show 4s ease-in-out infinite;
+    animation-fill-mode: forwards;
+}
+
+#red {
+    stroke: #CE1B5F;
+}
+
+#blue {
+    stroke: #06A1C4;
+}
+
+#light-blue {
+    stroke: #06A1C4;
+    stroke-width: 6;
+    stroke-dasharray: 200;
+    stroke-dashoffset: 800;
+    animation: draw 4s ease-in-out infinite;
+}
+
+@keyframes draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes show {
+    0% {
+        opacity: 0.15;
+    }
+    50% {
+        opacity: 0.2;
+    }
+    100% {
+        opacity: 0.15;
+    }
+}

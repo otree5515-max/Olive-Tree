@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Impresión de Imágenes</title>
+    <link rel="stylesheet" href="estilos.css" />
+</head>
+
+<body>
+    <h1>Impresión de Imágenes</h1>
+
+    <div class="imagen-container">
+        <button onclick="imprimirImagen('MATH_E1_(1).jpg')">🖨️ Imprimir Imagen 1</button>
+    </div>
+
+    <div class="imagen-container">
+        <button onclick="imprimirImagen('MATH E1 (2).jpg')">🖨️ Imprimir Imagen 2</button>
+    </div>
+
+    <script>
+        function imprimirImagen(nombre) {
+            const ruta = `file:///C:/Users/durad/OneDrive/Desktop/proyecto/proyecto.2/impresiones/MATERIALDEAPOYO/MATH_E_RESTAS/MATH_E1/${nombre}`;
+            const ventana = window.open('', '', 'height=600,width=700');
+
+            ventana.document.write(`
+                <html>
+                <head>
+                    <title>Impresión</title>
+                    <link rel="stylesheet" href="impresion.css" />
+                </head>
+                <body>
+                    <img src="${ruta}" alt="Imagen a imprimir" />
+                    <br>
+                    <button onclick="window.print()"></button>
+                </body>
+                </html>
+            `);
+
+            ventana.document.close();
+            ventana.focus();
+        }
+    </script>
+</body>
+
+</html>

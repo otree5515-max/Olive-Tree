@@ -1,0 +1,218 @@
+html,
+body {
+    height: 100%;
+}
+
+body {
+    background: radial-gradient(ellipse at center, #fffeea 0%, #fffeea 35%, #B7E8EB 100%);
+    overflow: hidden;
+}
+
+.ocean {
+    height: 5%;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: #015871;
+}
+
+.wave {
+    background: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/85486/wave.svg) repeat-x;
+    position: absolute;
+    top: -198px;
+    width: 6400px;
+    height: 198px;
+    -webkit-animation: wave 7s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
+    animation: wave 7s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+}
+
+.wave:nth-of-type(2) {
+    top: -175px;
+    -webkit-animation: wave 7s cubic-bezier(0.36, 0.45, 0.63, 0.53) -0.125s infinite, swell 7s ease -1.25s infinite;
+    animation: wave 7s cubic-bezier(0.36, 0.45, 0.63, 0.53) -0.125s infinite, swell 7s ease -1.25s infinite;
+    opacity: 1;
+}
+
+@-webkit-keyframes wave {
+    0% {
+        margin-left: 0;
+    }
+    100% {
+        margin-left: -1600px;
+    }
+}
+
+@keyframes wave {
+    0% {
+        margin-left: 0;
+    }
+    100% {
+        margin-left: -1600px;
+    }
+}
+
+@-webkit-keyframes swell {
+    0%,
+    100% {
+        -webkit-transform: translate3d(0, -25px, 0);
+        transform: translate3d(0, -25px, 0);
+    }
+    50% {
+        -webkit-transform: translate3d(0, 5px, 0);
+        transform: translate3d(0, 5px, 0);
+    }
+}
+
+@keyframes swell {
+    0%,
+    100% {
+        -webkit-transform: translate3d(0, -25px, 0);
+        transform: translate3d(0, -25px, 0);
+    }
+    50% {
+        -webkit-transform: translate3d(0, 5px, 0);
+        transform: translate3d(0, 5px, 0);
+    }
+}
+
+@keyframes pulse {
+    to {
+        -webkit-transform: translate3d(0px, 0px, -60px);
+        transform: translate3d(0px, 0px, -60px);
+        box-shadow: 15px 15px 20px -20px rgba(0, 0, 0, 0.8);
+    }
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #000000, #1a1a1a);
+    /* negro degradado */
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 5px;
+}
+
+.menu {
+    display: flex;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px 20px;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(255, 0, 0, 0.2);
+    animation: slideIn 0.5s ease-out;
+    /* Animación de entrada */
+}
+
+.menu button {
+    background: #e6d8d838;
+    /* amarillo */
+    color: #000;
+    border: none;
+    padding: 12px 28px;
+    font-size: 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(255, 202, 40, 0.4);
+    transition: background 0.3s, transform 0.2s;
+}
+
+.menu button:hover {
+    background: #ffc107;
+    transform: scale(1.1);
+}
+
+.menu button.active {
+    background: red;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
+    transform: scale(1.15);
+}
+
+.estilocontenido {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+    border-radius: 15px;
+    max-width: 650px;
+    margin-top: 40px;
+    padding: 30px 40px;
+    box-shadow: 0 8px 25px rgba(255, 0, 0, 0.15);
+    color: #fff;
+    text-align: center;
+    animation: slideIn 0.5s ease-out;
+    /* Animación de entrada */
+}
+
+.estilocontenido h2 {
+    font-size: 6.6rem;
+    margin-bottom: 80px;
+    color: #ffca28;
+    text-shadow: 3px 1px 3px red;
+}
+
+.estilocontenido p {
+    font-size: 2.2rem;
+    line-height: 1.6;
+    color: #ffffff;
+    text-shadow: 1px 1px 3px red;
+}
+
+.boton-descarga {
+    display: inline-block;
+    margin: 10px 5px 0;
+    padding: 10px 20px;
+    background: red;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(255, 0, 0, 0.4);
+    transition: background 0.3s, transform 0.2s;
+}
+
+.boton-descarga:hover {
+    background: #ff3333;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 0, 0, 0.5);
+}
+
+.boton-descarga:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(255, 0, 0, 0.3);
+}
+
+.grid {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    z-index: 0;
+    perspective: 500px;
+    display: grid;
+    grid-template-columns: repeat(3, 150px);
+    grid-template-rows: repeat(3, 150px);
+    gap: 20px;
+    opacity: 0.4;
+    /* opcional: para un fondo más sutil */
+    pointer-events: none;
+    /* evita que interfiera con clicks */
+}
+
+.contenido {
+    position: relative;
+    z-index: 2;
+}
+
+body {
+    position: relative;
+    z-index: 1;
+}

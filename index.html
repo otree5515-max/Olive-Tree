@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Olive Tree</title>
+    <link rel="stylesheet" media="all" href="estiloindex.css" />
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Olive Tree</h1>
+
+        <!-- Selector inicial -->
+        <div class="selector" id="selector">
+            <p></p>
+            <button id="btn-login">Iniciar Sesión</button>
+            <button id="btn-register">Registrarse</button>
+        </div>
+
+        <!-- Formularios ocultos al inicio -->
+        <div class="form-container" id="forms" style="display: none;">
+            <!-- Formulario de Login -->
+            <form id="login-form" style="display: none;">
+                <h2>Iniciar Sesión</h2>
+                <input type="text" name="usuario" placeholder="Usuario" required />
+                <input type="password" name="contrasena" placeholder="Contraseña" required />
+                <button type="button" onclick="redirigirAlContenido()">Entrar</button>
+                <button type="button" class="btn-back" id="back-login">Volver</button>
+            </form>
+
+            <!-- Formulario de Registro -->
+            <form id="register-form" action="file:///C:/Users/durad/OneDrive/Desktop/proyecto/contenido.html" method="POST" style="display: none;">
+                <h2>Registrarse</h2>
+                <input type="text" name="nombre" placeholder="Nombre" required />
+                <input type="text" name="apellido" placeholder="Apellido" required />
+                <input type="email" name="correo" placeholder="Correo electrónico" required />
+                <input type="text" name="usuario" placeholder="Usuario" required />
+                <input type="password" name="contrasena" placeholder="Contraseña" required />
+                <button type="submit">Registrarse</button>
+                <button type="button" class="btn-back" id="back-register">Volver</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Fondo animado -->
+    <div class="bg"></div>
+    <div class="bg bg2"></div>
+    <div class="bg bg3"></div>
+
+    <script>
+        const selector = document.getElementById('selector');
+        const forms = document.getElementById('forms');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+
+        const btnLogin = document.getElementById('btn-login');
+        const btnRegister = document.getElementById('btn-register');
+
+        const backLogin = document.getElementById('back-login');
+        const backRegister = document.getElementById('back-register');
+
+        btnLogin.addEventListener('click', () => {
+            selector.style.display = 'none';
+            forms.style.display = 'flex';
+            loginForm.style.display = 'flex';
+            registerForm.style.display = 'none';
+        });
+
+        btnRegister.addEventListener('click', () => {
+            selector.style.display = 'none';
+            forms.style.display = 'flex';
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'flex';
+        });
+
+        backLogin.addEventListener('click', () => {
+            forms.style.display = 'none';
+            loginForm.style.display = 'none';
+            selector.style.display = 'block';
+        });
+
+        backRegister.addEventListener('click', () => {
+            forms.style.display = 'none';
+            registerForm.style.display = 'none';
+            selector.style.display = 'block';
+        });
+
+        function redirigirAlContenido() {
+            window.location.href = 'file:///C:/Users/durad/OneDrive/Desktop/proyecto/contenido.html'; // Aquí va el nombre de tu archivo de contenido
+        }
+    </script>
+</body>
+
+</html>

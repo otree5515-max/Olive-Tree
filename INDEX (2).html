@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contenido Olive Tree</title>
+    <link rel="stylesheet" href="estiloscontenido.css" />
+</head>
+
+<body>
+    <div class="menu" id="menu">
+        <button id="btn1">Lunes</button>
+        <button id="btn2">Martes</button>
+        <button id="btn3">Miércoles</button>
+        <button id="btn4">Jueves</button>
+        <button id="btn5">Viernes</button>
+    </div>
+
+    <div class="contenido estilocontenido animar-contenido" id="contenido">
+        <h2>Olive Tree</h2>
+        <p>Haz clic en el día para ver y descargar las actividades</p>
+    </div>
+
+    <div class="ocean">
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <script>
+        function imprimirImagenes(imagenes) {
+            const ventana = window.open('', '', 'width=800,height=600');
+            const contenido = imagenes.map(ruta => `<img src="${ruta}" style="width:100%; margin-bottom: 20px;" />`).join('');
+
+            ventana.document.write(`
+        <html>
+        <head>
+          <title>Vista previa</title>
+          <style>
+            body { margin: 0; text-align: center; background: white; font-family: sans-serif; }
+            img { width: 100%; height: auto; page-break-after: always; }
+            button {
+              margin: 20px;
+              padding: 10px 20px;
+              font-size: 16px;
+              background-color: #28a745;
+              color: white;
+              border: none;
+              border-radius: 5px;
+              cursor: pointer;
+            }
+            @media print { button { display: none; } }
+          </style>
+        </head>
+        <body>
+          ${contenido}
+          <button onclick="window.print()">🖨️ Imprimir</button>
+        </body>
+        </html>
+      `);
+
+            ventana.document.close();
+        }
+
+        function mostrarContenido(dia) {
+            const rutas = {
+                Lunes: [
+                    [
+                        'file:///C:/Users/durad/OneDrive/Desktop/proyecto/MATERIALDEAPOYO/MATH_E_RESTAS/MATH_E1/MATH%20A1%20(1).jpg',
+                        'file:///C:/Users/durad/OneDrive/Desktop/proyecto/MATERIALDEAPOYO/MATH_E_RESTAS/MATH_E1/MATH%20A1%20(2).jpg',
+                        'file:///C:/Users/durad/OneDrive/Desktop/proyecto/MATERIALDEAPOYO/MATH_E_RESTAS/MATH_E1/MATH%20A1%20(3).jpg',
+                        'file:///C:/Users/durad/OneDrive/Desktop/proyecto/MATERIALDEAPOYO/MATH_E_RESTAS/MATH_E1/MATH%20A1%20(4).jpg'
+                    ],
+                    [
+                        'file:///C:/.../Lunes5.jpg',
+                        'file:///C:/.../Lunes6.jpg',
+                        'file:///C:/.../Lunes7.jpg',
+                        'file:///C:/.../Lunes8.jpg'
+                    ],
+                    [
+                        'file:///C:/.../Lunes9.jpg',
+                        'file:///C:/.../Lunes10.jpg',
+                        'file:///C:/.../Lunes11.jpg',
+                        'file:///C:/.../Lunes12.jpg'
+                    ],
+                    [
+                        'file:///C:/.../Lunes13.jpg',
+                        'file:///C:/.../Lunes14.jpg',
+                        'file:///C:/.../Lunes15.jpg',
+                        'file:///C:/.../Lunes16.jpg'
+                    ]
+                ],
+                Martes: [
+                    [
+                        'file:///C:/.../Martes1.jpg',
+                        'file:///C:/.../Martes2.jpg',
+                        'file:///C:/.../Martes3.jpg',
+                        'file:///C:/.../Martes4.jpg'
+                    ],
+                    [
+                        'file:///C:/.../Martes5.jpg',
+                        'file:///C:/.../Martes6.jpg',
+                        'file:///C:/.../Martes7.jpg',
+                        'file:///C:/.../Martes8.jpg'
+                    ],
+                    [
+                        'file:///C:/.../Martes9.jpg',
+                        'file:///C:/.../Martes10.jpg',
+                        'file:///C:/.../Martes11.jpg',
+                        'file:///C:/.../Martes12.jpg'
+                    ],
+                    [
+                        'file:///C:/.../Martes13.jpg',
+                        'file:///C:/.../Martes14.jpg',
+                        'file:///C:/.../Martes15.jpg',
+                        'file:///C:/.../Martes16.jpg'
+                    ]
+                ],
+                Miércoles: [
+                    [
+                        'file:///C:/.../Miercoles1.jpg',
+                        'file:///C:/.../Miercoles2.jpg',
+                        'file:///C:/.../Miercoles3.jpg',
+                        'file:///C:/.../Miercoles4.jpg'
+                    ],
+                    [
+                        'file:///C:/.../Miercoles5.jpg',
+                        'file:///C:/.../Miercoles6.jpg',
+                        'file:///C:/.../Miercoles7.jpg',
+                        'file:///C:/.../Miercoles8.jpg'
+                    ],
+                    [
+                        'file:///C:/.../Miercoles9.jpg',
+                        'file:///C:/.../Miercoles10.jpg',
+                        'file:///C:/.../Miercoles11.jpg',
+                        'file:///C:/.../Miercoles12.jpg'
+                    ],
+                    [
+                        'file:///C:/.../Miercoles13.jpg',
+                        'file:///C:/.../Miercoles14.jpg',
+                        'file:///C:/.../Miercoles15.jpg',
+                        'file:///C:/.../Miercoles16.jpg'
+                    ]
+                ],
+                Jueves: [
+                    [
+                        'file:///C:/.../Jueves1.jpg',
+                        'file:///C:/.../Jueves2.jpg',
+                        'file:///C:/.../Jueves3.jpg',
+                        'file:///C:/.../Jueves4.jpg'
+                    ],
+                    [
+                        'file:///C:/.../Jueves5.jpg',
+                        'file:///C:/.../Jueves6.jpg',
+                        'file:///C:/.../Jueves7.jpg',
+                        'file:///C:/.../Jueves8.jpg'
+                    ],
+                    [
+                        'file:///C:/.../Jueves9.jpg',
+                        'file:///C:/.../Jueves10.jpg',
+                        'file:///C:/.../Jueves11.jpg',
+                        'file:///C:/.../Jueves12.jpg'
+                    ],
+                    [
+                        'file:///C:/.../Jueves13.jpg',
+                        'file:///C:/.../Jueves14.jpg',
+                        'file:///C:/.../Jueves15.jpg',
+                        'file:///C:/.../Jueves16.jpg'
+                    ]
+                ],
+                Viernes: [
+                    [
+                        'file:///C:/.../Viernes1.jpg',
+                        'file:///C:/.../Viernes2.jpg',
+                        'file:///C:/.../Viernes3.jpg',
+                        'file:///C:/.../Viernes4.jpg'
+                    ],
+                    [
+                        'file:///C:/.../Viernes5.jpg',
+                        'file:///C:/.../Viernes6.jpg',
+                        'file:///C:/.../Viernes7.jpg',
+                        'file:///C:/.../Viernes8.jpg'
+                    ],
+                    [
+                        'file:///C:/.../Viernes9.jpg',
+                        'file:///C:/.../Viernes10.jpg',
+                        'file:///C:/.../Viernes11.jpg',
+                        'file:///C:/.../Viernes12.jpg'
+                    ],
+                    [
+                        'file:///C:/.../Viernes13.jpg',
+                        'file:///C:/.../Viernes14.jpg',
+                        'file:///C:/.../Viernes15.jpg',
+                        'file:///C:/.../Viernes16.jpg'
+                    ]
+                ]
+            };
+
+            let html = `<h2>${dia}</h2><p>Imprime el contenido correspondiente.</p><div class="descargas">`;
+
+            rutas[dia].forEach((grupo, i) => {
+                        html += `<button onclick="imprimirImagenes([${grupo.map(r => `'${r}'`).join(',')}])">🖨️ Imprimir Parte ${i + 1}</button>`;
+      });
+
+      html += '</div>';
+      document.getElementById("contenido").innerHTML = html;
+    }
+
+    window.onload = () => {
+      document.getElementById("btn1").onclick = () => mostrarContenido('Lunes');
+      document.getElementById("btn2").onclick = () => mostrarContenido('Martes');
+      document.getElementById("btn3").onclick = () => mostrarContenido('Miércoles');
+      document.getElementById("btn4").onclick = () => mostrarContenido('Jueves');
+      document.getElementById("btn5").onclick = () => mostrarContenido('Viernes');
+    };
+    </script>
+</body>
+
+</html>
